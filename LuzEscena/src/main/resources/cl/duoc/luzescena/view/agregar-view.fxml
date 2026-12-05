@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+   <children>
+      <Label layoutX="41.0" layoutY="22.0" text="Registrar">
+         <font>
+            <Font name="System Italic" size="25.0" />
+         </font>
+      </Label>
+      <TextField layoutX="93.0" layoutY="106.0" />
+      <Label layoutX="41.0" layoutY="110.0" text="Codigo" />
+      <TextField layoutX="93.0" layoutY="137.0" />
+      <Label layoutX="41.0" layoutY="141.0" text="Label" />
+      <TextField layoutX="93.0" layoutY="175.0" />
+      <Label layoutX="41.0" layoutY="179.0" text="Label" />
+      <TextField layoutX="93.0" layoutY="211.0" />
+      <Label layoutX="41.0" layoutY="215.0" text="Label" />
+   </children>
+</AnchorPane>

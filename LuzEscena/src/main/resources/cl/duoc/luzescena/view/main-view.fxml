@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="422.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+   <children>
+      <TableView layoutX="45.0" layoutY="97.0" prefHeight="323.0" prefWidth="422.0">
+        <columns>
+          <TableColumn prefWidth="75.0" text="Codigo" />
+          <TableColumn prefWidth="93.0" text="Tipo" />
+            <TableColumn prefWidth="98.0" text="Entidad" />
+            <TableColumn prefWidth="47.0" text="Estado" />
+            <TableColumn prefWidth="108.0" text="Valor" />
+        </columns>
+      </TableView>
+      <AnchorPane layoutX="115.0" layoutY="406.0" prefHeight="86.0" prefWidth="251.0">
+         <children>
+            <Button layoutX="188.0" layoutY="40.0" mnemonicParsing="false" text="Actualizar" />
+            <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" text="Agregar" />
+            <Button layoutX="126.0" layoutY="40.0" mnemonicParsing="false" text="Eliminar" />
+            <Button layoutX="76.0" layoutY="40.0" mnemonicParsing="false" text="Editar" />
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutY="-3.0" prefHeight="60.0" prefWidth="365.0">
+         <children>
+            <Label layoutX="14.0" layoutY="13.0" text="Luz Escena">
+               <font>
+                  <Font size="30.0" />
+               </font>
+            </Label>
+            <Separator layoutX="163.0" layoutY="23.0" orientation="VERTICAL" prefHeight="25.0" prefWidth="0.0" />
+            <Label layoutX="176.0" layoutY="19.0" text="Reserva equipos">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

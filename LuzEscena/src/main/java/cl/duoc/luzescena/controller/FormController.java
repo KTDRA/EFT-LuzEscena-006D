@@ -1,11 +1,20 @@
 package cl.duoc.luzescena.controller;
 
-import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 
 public class FormController {
-    public void onCancelar(ActionEvent actionEvent) {
-    }
+    @FXML private Button btnCancelar;
 
-    public void onGuardar(ActionEvent actionEvent) {
+    @FXML
+    private void onGuardar() { }
+
+    @FXML
+    private void onCancelar() {
+        btnCancelar.getScene().getWindow().hide();
     }
 }
+
+// Estimado Pedro: Este controller no nos pertenece, fue meramente creado para testear las ventanas y ver el diseño.
+// Le encargo encarecidamente desarrollar un controller a la altura de las grandes mentes que somos.
+// Siempre suyo, Tomás

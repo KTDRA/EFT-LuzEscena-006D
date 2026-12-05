@@ -1,0 +1,114 @@
+/* Paleta: malva #E0B0FF · amatista #9966CC · fondo #1C1826 */
+
+.root {
+    -fx-background-color: #1c1826;
+    -fx-font-family: "Segoe UI", "System";
+    -fx-font-size: 13px;
+    -fx-text-fill: #ece8f5;
+}
+
+.label {
+    -fx-text-fill: #ece8f5;
+}
+
+/* Títulos y secciones */
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e0b0ff;
+}
+.subtitulo, .nota {
+    -fx-text-fill: #a79fba;
+}
+.seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e0b0ff;
+}
+.encabezado, .formulario {
+    -fx-background-color: #1c1826;
+}
+
+/* Campos de texto y listas desplegables */
+.text-field {
+    -fx-background-color: #332c47;
+    -fx-text-fill: #ece8f5;
+    -fx-prompt-text-fill: #7f7794;
+    -fx-background-radius: 4;
+}
+.text-field:focused {
+    -fx-border-color: #9966cc;
+    -fx-border-radius: 4;
+}
+.combo-box-base {
+    -fx-background-color: #332c47;
+    -fx-background-radius: 4;
+}
+.combo-box .list-cell {
+    -fx-text-fill: #ece8f5;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: #332c47;
+}
+.combo-box-popup .list-cell {
+    -fx-background-color: #332c47;
+    -fx-text-fill: #ece8f5;
+}
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #9966cc;
+    -fx-text-fill: #ffffff;
+}
+
+/* Botones */
+.button {
+    -fx-background-color: #332c47;
+    -fx-text-fill: #ece8f5;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #40375a;
+}
+.boton-principal {
+    -fx-background-color: #9966cc;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+.boton-principal:hover {
+    -fx-background-color: #b085dc;
+}
+
+/* Tabla */
+.table-view {
+    -fx-background-color: #272236;
+    -fx-control-inner-background: #272236;
+    -fx-table-cell-border-color: #332c47;
+}
+.table-view .column-header-background {
+    -fx-background-color: #332c47;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #332c47;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #e0b0ff;
+    -fx-font-weight: bold;
+}
+.table-row-cell .table-cell {
+    -fx-text-fill: #ece8f5;
+}
+.table-row-cell:filled:selected {
+    -fx-background-color: #9966cc;
+}
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+/* Mensajes */
+.mensaje {
+    -fx-text-fill: #a79fba;
+}
+.error {
+    -fx-text-fill: #ff6b6b;
+    -fx-font-weight: bold;
+}

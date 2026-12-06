@@ -47,7 +47,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>luzescena/cl.duoc.luzescena.App</mainClass>
+                    <mainClass>cl.duoc.luzescena.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>

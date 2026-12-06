@@ -13,16 +13,6 @@
 
 </div>
 
----
-
-## 📋 Descripción
-
-**Caso Luz Escena**
-
-> *Aquí puedes añadir una breve descripción sobre los objetivos, tecnologías utilizadas o el propósito principal del proyecto.*
-
----
-
 ## Equipo
 
 Este proyecto ha sido diseñado y desarrollado por:

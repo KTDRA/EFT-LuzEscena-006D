@@ -57,6 +57,27 @@ public class ReservaMySqlDao implements ReservaDAO {
     }
 
     @Override
+    public List<Organizador> listarOrganizadores() throws PersistenciaException {
+        String sql = "SELECT codigo, nombre, correo FROM organizadores ORDER BY codigo ASC";
+        List<Organizador> lista = new ArrayList<>();
+
+        try (Connection conn = ConexionDB.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(new Organizador(rs.getString("codigo"), rs.getString("nombre"), rs.getString("correo")));
+            }
+            return lista;
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al listar los organizadores desde la base de datos.", e);
+        } catch (IllegalArgumentException e) {
+            throw new PersistenciaException("Hay un organizador con datos inválidos en la base de datos: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public Optional<ReservaIluminacion> buscarPorCodigo(String codigoReserva) throws PersistenciaException {
         if (codigoReserva == null || codigoReserva.isBlank()) {
             return Optional.empty();
@@ -177,7 +198,9 @@ public class ReservaMySqlDao implements ReservaDAO {
                     ps.setInt(2, reserva.getJornadas());
                     ps.setString(3, reserva.getEstado().toString());
                     ps.setLong(4, reservaId);
-                    ps.executeUpdate();
+                    if (ps.executeUpdate() == 0) {
+                        throw new PersistenciaException("No se pudo actualizar la reserva " + reserva.getCodigo() + ".");
+                    }
                 }
 
                 actualizarSubtipo(conn, reservaId, reserva);
@@ -236,7 +259,10 @@ public class ReservaMySqlDao implements ReservaDAO {
 
                 ejecutarDeletePorReservaId(conn, "DELETE FROM focos_led WHERE reserva_id = ?", reservaId);
                 ejecutarDeletePorReservaId(conn, "DELETE FROM proyectores WHERE reserva_id = ?", reservaId);
-                ejecutarDeletePorReservaId(conn, "DELETE FROM reservas WHERE id = ?", reservaId);
+                int filas = ejecutarDeletePorReservaId(conn, "DELETE FROM reservas WHERE id = ?", reservaId);
+                if (filas == 0) {
+                    throw new PersistenciaException("No se pudo eliminar la reserva " + codigoReserva + ".");
+                }
 
                 conn.commit();
 
@@ -341,50 +367,57 @@ public class ReservaMySqlDao implements ReservaDAO {
         }
     }
 
-    private void ejecutarDeletePorReservaId(Connection conn, String sql, long id) throws SQLException {
+    private int ejecutarDeletePorReservaId(Connection conn, String sql, long id) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setLong(1, id);
-            ps.executeUpdate();
+            return ps.executeUpdate();
         }
     }
 
     private ReservaIluminacion mapearReserva(ResultSet rs) throws SQLException, PersistenciaException {
-        Organizador organizador = new Organizador(
-                rs.getString("o_codigo"),
-                rs.getString("o_nombre"),
-                rs.getString("o_correo")
-        );
-
         String codigo = rs.getString("r_codigo");
-        String descripcion = rs.getString("descripcion");
-        int jornadas = rs.getInt("jornadas");
-        EstadoSolicitud estadoDb = parsearEstado(rs.getString("estado"));
 
-        ReservaIluminacion reserva;
-        if (rs.getObject("f_id") != null) {
-            reserva = new FocoLED(
-                    codigo,
-                    descripcion,
-                    jornadas,
-                    organizador,
-                    rs.getInt("potencia_watts"),
-                    rs.getString("tipo_montaje")
+        try {
+            Organizador organizador = new Organizador(
+                    rs.getString("o_codigo"),
+                    rs.getString("o_nombre"),
+                    rs.getString("o_correo")
             );
-        } else if (rs.getObject("p_id") != null) {
-            reserva = new Proyector(
-                    codigo,
-                    descripcion,
-                    jornadas,
-                    organizador,
-                    rs.getString("resolucion"),
-                    rs.getString("tipo_soporte")
-            );
-        } else {
-            throw new PersistenciaException("La reserva " + codigo + " no tiene detalle asociado en focos_led ni proyectores.");
+
+            String descripcion = rs.getString("descripcion");
+            int jornadas = rs.getInt("jornadas");
+            EstadoSolicitud estadoDb = parsearEstado(rs.getString("estado"));
+
+            ReservaIluminacion reserva;
+            if (rs.getObject("f_id") != null) {
+                reserva = new FocoLED(
+                        codigo,
+                        descripcion,
+                        jornadas,
+                        organizador,
+                        rs.getInt("potencia_watts"),
+                        rs.getString("tipo_montaje")
+                );
+            } else if (rs.getObject("p_id") != null) {
+                reserva = new Proyector(
+                        codigo,
+                        descripcion,
+                        jornadas,
+                        organizador,
+                        rs.getString("resolucion"),
+                        rs.getString("tipo_soporte")
+                );
+            } else {
+                throw new PersistenciaException("La reserva " + codigo + " no tiene detalle asociado en focos_led ni proyectores.");
+            }
+
+            sincronizarEstado(reserva, estadoDb);
+            return reserva;
+
+        } catch (IllegalArgumentException e) {
+            // El modelo rechazó un dato guardado en la base: se informa como error de persistencia
+            throw new PersistenciaException("La reserva " + codigo + " tiene datos inválidos en la base de datos: " + e.getMessage(), e);
         }
-
-        sincronizarEstado(reserva, estadoDb);
-        return reserva;
     }
 
     private EstadoSolicitud parsearEstado(String valor) throws PersistenciaException {

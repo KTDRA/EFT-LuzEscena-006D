@@ -3,43 +3,36 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="600.0" prefWidth="900.0"
-            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.luzescena.controller.MainController"
-            stylesheets="@../css/luzescena.css">
+<AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../css/luzescena.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.luzescena.controller.MainController">
     <children>
-        <Label layoutX="24.0" layoutY="14.0" text="Luz Escena" styleClass="titulo"/>
-        <Label layoutX="24.0" layoutY="54.0" text="Reserva de equipos de iluminación" styleClass="subtitulo"/>
+        <Label layoutX="24.0" layoutY="14.0" styleClass="titulo" text="Luz Escena" />
+        <Label layoutX="24.0" layoutY="54.0" styleClass="subtitulo" text="Reserva de equipos de iluminación" />
 
-        <Label layoutX="24.0" layoutY="99.0" text="Buscar:"/>
-        <TextField fx:id="txtBuscar" layoutX="80.0" layoutY="95.0" prefWidth="400.0"
-                   promptText="Código o nombre del organizador"/>
+        <Label layoutX="24.0" layoutY="99.0" text="Buscar:" />
+        <TextField fx:id="txtBuscar" layoutX="80.0" layoutY="95.0" prefHeight="25.0" prefWidth="224.0" promptText="Código o nombre del organizador" />
 
-        <TableView fx:id="tabla" layoutX="24.0" layoutY="135.0"
-                   AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0"
-                   AnchorPane.topAnchor="135.0" AnchorPane.bottomAnchor="110.0">
+        <TableView fx:id="tabla" layoutX="24.0" layoutY="135.0" AnchorPane.bottomAnchor="110.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="135.0">
             <columnResizePolicy>
-                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
             </columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colCodigo" text="Código"/>
-                <TableColumn fx:id="colTipo" text="Tipo"/>
-                <TableColumn fx:id="colEntidad" text="Organizador"/>
-                <TableColumn fx:id="colEstado" text="Estado"/>
-                <TableColumn fx:id="colValor" text="Valor calculado"/>
+                <TableColumn fx:id="colCodigo" text="Código" />
+                <TableColumn fx:id="colTipo" text="Tipo" />
+                <TableColumn fx:id="colEntidad" text="Organizador" />
+                <TableColumn fx:id="colEstado" text="Estado" />
+                <TableColumn fx:id="colValor" text="Valor calculado" />
             </columns>
         </TableView>
 
-        <HBox spacing="12.0" AnchorPane.leftAnchor="24.0" AnchorPane.bottomAnchor="60.0">
+        <HBox layoutX="288.0" layoutY="522.0" spacing="12.0" AnchorPane.bottomAnchor="53.0" AnchorPane.leftAnchor="288.0">
             <children>
-                <Button fx:id="btnNueva" text="Agregar" onAction="#onNueva" styleClass="boton-principal"/>
-                <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"/>
-                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
-                <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#onAvanzar"/>
+                <Button fx:id="btnNueva" onAction="#onNueva" styleClass="boton-principal" text="Agregar" />
+                <Button fx:id="btnEditar" onAction="#onEditar" text="Editar" />
+                <Button fx:id="btnEliminar" onAction="#onEliminar" text="Eliminar" />
+                <Button fx:id="btnAvanzar" onAction="#onAvanzar" text="Avanzar estado" />
             </children>
         </HBox>
 
-        <Label fx:id="lblMensaje" text="Listo" styleClass="mensaje"
-               AnchorPane.leftAnchor="24.0" AnchorPane.bottomAnchor="20.0"/>
+        <Label fx:id="lblMensaje" styleClass="mensaje" text="Listo" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="24.0" />
     </children>
 </AnchorPane>

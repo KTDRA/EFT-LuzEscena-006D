@@ -31,3 +31,9 @@ Este proyecto ha sido diseñado y desarrollado por:
 * **Sección:** `006D`
 
 ---
+
+### Modelo Entidad-Relación
+
+<div align="center">
+  <img src="docs/MER-LuzEscena.png" alt="MER de LuzEscena" width="700" />
+</div>

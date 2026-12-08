@@ -22,7 +22,7 @@ import java.net.URL;
 public class App extends Application {
 
     // Pon aquí los archivos que están en resources/.../audio
-    private static final String[] PISTAS = {"Alive.mp3", "Disconnected.mp3", "GiveItUp.mp3", "InternetFriends.mp3","PartyMonster.mp3","PychoLooper.mp3","RazorSharp.mp3"};
+    private static final String[] PISTAS = {"Alive.mp3", "Disconnected.mp3", "GiveItUp.mp3", "InternetFriends.mp3","PartyMonster.mp3","PsychoLooper.mp3","RazorSharp.mp3"};
 
     private MediaPlayer reproductor;
     private int indice = 0;

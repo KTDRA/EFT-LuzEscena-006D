@@ -64,7 +64,7 @@ public class App extends Application {
         btnSiguiente.setOnAction(e -> reproducir(indice + 1));
         btnPausa.setOnAction(e -> alternarPausa());
 
-        Slider sliderVolumen = new Slider(0, 1, volumen);
+        Slider sliderVolumen = new Slider(0, 0.5, volumen);
         sliderVolumen.setPrefWidth(90);
         sliderVolumen.valueProperty().addListener((obs, viejo, nuevo) -> {
             volumen = nuevo.doubleValue();

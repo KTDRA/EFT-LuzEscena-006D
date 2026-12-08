@@ -37,8 +37,8 @@ public abstract class ReservaIluminacion implements Resumible {
         return estado;
     }
 
-    //SETTERS
-    private void setCodigo(String codigo) {
+    // VALIDADORES REUTILIZABLES
+    public static String validarCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("Codigo obligatorio.");
         }
@@ -46,21 +46,34 @@ public abstract class ReservaIluminacion implements Resumible {
         if (!limpio.matches("LUZ-\\d{4}")) {
             throw new IllegalArgumentException("Codigo invalido: debe tener formato LUZ-0000.");
         }
-        this.codigo = limpio;
+        return limpio;
     }
 
-    public void setDescripcion(String descripcion) {
+    public static String validarDescripcion(String descripcion) {
         if (descripcion == null || descripcion.isBlank()) {
             throw new IllegalArgumentException("Descripcion obligatoria");
         }
-        this.descripcion = descripcion.trim();
+        return descripcion.trim();
     }
 
-    public void setJornadas(int jornadas) {
+    public static int validarJornadas(int jornadas) {
         if (jornadas < 1 || jornadas > 100) {
             throw new IllegalArgumentException("Jornadas debe estar entre 1 y 100.");
         }
-        this.jornadas = jornadas;
+        return jornadas;
+    }
+
+    //SETTERS
+    private void setCodigo(String codigo) {
+        this.codigo = validarCodigo(codigo);
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = validarDescripcion(descripcion);
+    }
+
+    public void setJornadas(int jornadas) {
+        this.jornadas = validarJornadas(jornadas);
     }
 
     private void setOrganizador(Organizador organizador) {

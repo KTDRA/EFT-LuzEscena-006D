@@ -5,6 +5,7 @@ import cl.duoc.luzescena.dao.ReservaDAO;
 import cl.duoc.luzescena.dao.ReservaMySqlDao;
 import cl.duoc.luzescena.model.EstadoSolicitud;
 import cl.duoc.luzescena.model.ReservaIluminacion;
+import cl.duoc.luzescena.model.Organizador;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +29,11 @@ public class ReservaRepository implements ReservaDAO {
     @Override
     public Optional<ReservaIluminacion> buscarPorCodigo(String codigoReserva) throws PersistenciaException {
         return dao.buscarPorCodigo(codigoReserva);
+    }
+
+    @Override
+    public List<Organizador> listarOrganizadores() throws PersistenciaException {
+        return dao.listarOrganizadores();
     }
 
     @Override

@@ -31,3 +31,14 @@ Este proyecto ha sido diseñado y desarrollado por:
 * **Sección:** `006D`
 
 ---
+
+## Base de Datos
+
+El script de creación y los datos de prueba están en `bd/01_crear_bd_y_datos.sql`.
+Se ejecuta completo en MySQL y deja lista la base `luzescena_db`.
+
+### Modelo Entidad-Relación
+
+<div align="center">
+  <img src="docs/MER-LuzEscena.png" alt="MER de LuzEscena" width="700" />
+</div>
